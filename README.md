@@ -1,3 +1,23 @@
+# My first analysis
+
+**This is Nathalie Moussa's copy of the [LSMA GitHub practice](https://github.com/MultiOmics-Intelligence/lsma-github-practice).**
+
+## About this copy
+This repository compares gene read counts between control and treated samples. A short script calculates the mean count of each gene in each group and the log2 fold change, and saves the table as `results_summary.csv`. The counts are synthetic (made up for practice), not from any person or real experiment.
+
+**My results and notes:** see [MY_ANALYSIS.md](MY_ANALYSIS.md).
+
+### Run it
+```bash
+git clone https://github.com/drnathalie/my-first-analysis.git
+cd my-first-analysis
+python python/summary.py      # needs pandas; or: Rscript r/summary.R
+```
+
+---
+
+*The original practice instructions follow below.*
+
 <a href="https://lsma.co.uk/courses"><img src="https://raw.githubusercontent.com/MultiOmics-Intelligence/.github/main/assets/lsma-walk-courses.svg" alt="LSMA, London School of Multiomics and AI: learn by doing, on real data" width="100%"></a>
 
 # Welcome to the LSMA GitHub practice repository
