@@ -6,8 +6,16 @@ Needs pandas (pip install pandas).
 """
 import math
 import pandas as pd
+# Genes whose mean count across all samples is below this are removed
+# before fold changes are calculated (low counts give unreliable fold changes).
+MIN_MEAN_COUNT = 10
 
 counts = pd.read_csv("data/example_counts.csv", index_col="gene")
+# Filter out genes with low counts, and report which ones were removed.
+mean_all = counts.mean(axis=1)
+removed = mean_all[mean_all < MIN_MEAN_COUNT].index.tolist()
+counts = counts[mean_all >= MIN_MEAN_COUNT]
+print(f"Low-count filter (mean count >= {MIN_MEAN_COUNT}): removed {len(removed)} gene(s): {', '.join(removed) or 'none'}\n")
 samples = pd.read_csv("data/samples.csv")
 
 control = samples.loc[samples["condition"] == "control", "sample"]
