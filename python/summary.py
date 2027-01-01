@@ -6,6 +6,9 @@ Needs pandas (pip install pandas).
 """
 import math
 import pandas as pd
+import matplotlib
+matplotlib.use("Agg")  # save plots to a file; no window needed
+import matplotlib.pyplot as plt
 # Genes whose mean count across all samples is below this are removed
 # before fold changes are calculated (low counts give unreliable fold changes).
 MIN_MEAN_COUNT = 10
@@ -33,3 +36,13 @@ summary = summary.sort_values("log2_fold_change")
 print(summary.to_string())
 summary.to_csv("results_summary.csv")
 print("\nSaved results_summary.csv")
+# Plot the log2 fold changes as a horizontal bar chart (means only, no statistics).
+colours = ["tab:red" if v > 0 else "tab:blue" for v in summary["log2_fold_change"]]
+fig, ax = plt.subplots(figsize=(7, 4.5))
+ax.barh(summary.index, summary["log2_fold_change"], color=colours)
+ax.axvline(0, color="black", linewidth=0.8)
+ax.set_xlabel("log2 fold change (treated vs control)")
+ax.set_title("Mean log2 fold change per gene\n(3 control vs 3 treated samples, synthetic data)")
+fig.tight_layout()
+fig.savefig("fold_changes.png", dpi=150)
+print("Saved fold_changes.png")
