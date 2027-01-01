@@ -1,5 +1,6 @@
 # outputs the scripts can recreate
 results_summary.csv
+fold_changes.png
 
 # secrets
 .env
